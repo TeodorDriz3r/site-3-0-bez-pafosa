@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebDev — сделаю сайт просто и без воды</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1f1c;
+      --muted: #5a635c;
+      --paper: #f2efe8;
+      --paper-2: #e8e4db;
+      --line: rgba(26, 31, 28, 0.12);
+      --accent: #0d7a5f;
+      --accent-deep: #065f4a;
+      --accent-soft: #d8efe7;
+      --white: #ffffff;
+      --radius: 4px;
+      --max: 1100px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Source Sans 3", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 90% 60% at 0% 0%, rgba(13, 122, 95, 0.08), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 100% 10%, rgba(26, 31, 28, 0.05), transparent 50%),
+        linear-gradient(180deg, #f7f4ed 0%, var(--paper) 40%, var(--paper-2) 100%);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(100% - 2.5rem, var(--max));
+      margin-inline: auto;
+    }
+
+    /* —— Header —— */
+    .site-header {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 10;
+      padding: 1.25rem 0;
+    }
+
+    .site-header .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+
+    .header-phone {
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .header-phone:hover { color: var(--white); }
+
+    /* —— Hero —— */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      align-items: end;
+      color: var(--white);
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(10, 28, 24, 0.35) 0%, rgba(10, 28, 24, 0.72) 55%, rgba(10, 28, 24, 0.92) 100%),
+        url("https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=80") center / cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, transparent 40%, rgba(13, 122, 95, 0.18) 100%);
+      pointer-events: none;
+      animation: wash 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes wash {
+      from { opacity: 0.45; }
+      to { opacity: 1; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: 0 0 4.5rem;
+      max-width: 38rem;
+    }
+
+    .hero-brand {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.2rem, 9vw, 5.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: rise 0.9s var(--ease) 0.1s forwards;
+    }
+
+    .hero h1 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.45rem, 3.2vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      max-width: 18ch;
+      margin-bottom: 0.85rem;
+      opacity: 0;
+      animation: rise 0.9s var(--ease) 0.25s forwards;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 34ch;
+      margin-bottom: 1.75rem;
+      opacity: 0;
+      animation: rise 0.9s var(--ease) 0.4s forwards;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.6rem;
+      background: var(--accent);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+      opacity: 0;
+      animation: rise 0.9s var(--ease) 0.55s forwards;
+    }
+
+    .hero-cta:hover {
+      background: var(--accent-deep);
+      transform: translateY(-2px);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* —— Sections —— */
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 36rem;
+      margin-bottom: 2.25rem;
+    }
+
+    /* —— Benefits —— */
+    .benefits {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .benefit-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem 2rem;
+      list-style: none;
+    }
+
+    .benefit-list li {
+      padding-top: 1rem;
+      border-top: 2px solid var(--accent);
+    }
+
+    .benefit-list h3 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .benefit-list p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* —— Works —— */
+    .works {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .work-item {
+      position: relative;
+      min-height: 220px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.4rem;
+      isolation: isolate;
+    }
+
+    .work-item::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.6s var(--ease);
+    }
+
+    .work-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, transparent 20%, rgba(10, 28, 24, 0.85) 100%);
+    }
+
+    .work-item:hover::before { transform: scale(1.05); }
+
+    .work-item:nth-child(1)::before {
+      background-image: url("https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80");
+    }
+    .work-item:nth-child(2)::before {
+      background-image: url("https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80");
+    }
+    .work-item:nth-child(3)::before {
+      background-image: url("https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=80");
+    }
+
+    .work-item h3 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .work-item p {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.95rem;
+      margin-top: 0.2rem;
+    }
+
+    /* —— Reviews —— */
+    .review-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .review-list blockquote {
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+
+    .review-list cite {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* —— Guarantee —— */
+    .guarantee {
+      padding: 0;
+    }
+
+    .guarantee-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      padding: 2.25rem 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .guarantee h2 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
+    }
+
+    .guarantee p { color: var(--muted); max-width: 36rem; }
+
+    .guarantee-mark {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+      background: var(--accent-soft);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius);
+      white-space: nowrap;
+    }
+
+    /* —— Pricing —— */
+    .pricing {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .pricing .section-title { color: var(--white); }
+    .pricing .section-lead { color: rgba(255, 255, 255, 0.65); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .pricing-plan {
+      background: #222824;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pricing-plan.popular {
+      background: #1a2e28;
+    }
+
+    .pricing-plan h3 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .price {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: 2.1rem;
+      letter-spacing: -0.03em;
+      color: #7dceb8;
+      margin-bottom: 1.25rem;
+    }
+
+    .pricing-plan ul {
+      list-style: none;
+      flex: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-plan li {
+      padding: 0.45rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.98rem;
+    }
+
+    .pricing-plan li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+
+    .pricing-btn {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--white);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .pricing-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .pricing-plan.popular .pricing-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .pricing-plan.popular .pricing-btn:hover {
+      background: var(--accent-deep);
+      border-color: var(--accent-deep);
+    }
+
+    /* —— FAQ —— */
+    .faq-list { max-width: 40rem; }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.15rem 0;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-align: left;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .faq-question .arrow {
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease);
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    .faq-item.active .arrow { transform: rotate(180deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s var(--ease), padding 0.4s var(--ease);
+      color: var(--muted);
+      padding: 0;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+      padding-bottom: 1.15rem;
+    }
+
+    /* —— Form —— */
+    .form-section {
+      background:
+        linear-gradient(135deg, rgba(13, 122, 95, 0.1), transparent 50%),
+        rgba(255, 255, 255, 0.45);
+      border-top: 1px solid var(--line);
+    }
+
+    .form-section .wrap {
+      max-width: 32rem;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      text-align: left;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 0.95rem 1.1rem;
+      border: 1px solid var(--line);
+      background: var(--white);
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    form input::placeholder,
+    form textarea::placeholder { color: #9aa39c; }
+
+    form input:focus,
+    form textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(13, 122, 95, 0.15);
+    }
+
+    form textarea {
+      resize: vertical;
+      min-height: 6rem;
+    }
+
+    form button[type="submit"] {
+      padding: 1rem;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.25s;
+    }
+
+    form button[type="submit"]:hover {
+      background: var(--accent-deep);
+      transform: translateY(-1px);
+    }
+
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* —— Floating CTA —— */
+    .floating-btn {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 50;
+      padding: 0.85rem 1.25rem;
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(26, 31, 28, 0.25);
+      transition: transform 0.25s var(--ease), background 0.25s;
+    }
+
+    .floating-btn:hover {
+      transform: translateY(-2px);
+      background: var(--accent-deep);
+    }
+
+    /* —— Footer —— */
+    .site-footer {
+      padding: 1.5rem 0 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* —— Reveal on scroll —— */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .benefit-list,
+      .work-grid,
+      .review-list,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .work-grid { gap: 0.85rem; }
+      .work-item { min-height: 180px; }
+
+      .guarantee-inner {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .benefit-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 1.5rem, var(--max)); }
+
+      .benefit-list { grid-template-columns: 1fr; }
+
+      .hero-inner { padding-bottom: 3.5rem; }
+
+      .floating-btn {
+        right: 0.85rem;
+        bottom: 0.85rem;
+        padding: 0.75rem 1rem;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="#" class="logo">WebDev</a>
+      <a class="header-phone" href="tel:+79991234567">+7 (999) 123-45-67</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-brand">WebDev</div>
+      <h1>Сделаю сайт, который вам нужен</h1>
+      <p>Без шаблонов и навязанных услуг. Расскажите, что хотите — предложу решение и сделаю в срок.</p>
+      <button class="hero-cta" type="button" data-scroll="form">Обсудить проект</button>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <div class="wrap reveal">
+      <h2 class="section-title">Как работаю</h2>
+      <p class="section-lead">Четыре вещи, на которые можно рассчитывать с первого дня.</p>
+      <ul class="benefit-list">
+        <li>
+          <h3>В срок</h3>
+          <p>Договариваемся и делаем без задержек</p>
+        </li>
+        <li>
+          <h3>Поддержка</h3>
+          <p>Помогаю после запуска, если что-то понадобится</p>
+        </li>
+        <li>
+          <h3>Просто</h3>
+          <p>Объясняю всё человеческим языком, без терминов</p>
+        </li>
+        <li>
+          <h3>Хостинг</h3>
+          <p>Подскажу, где и как разместить сайт дёшево</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="works">
+    <div class="wrap reveal">
+      <h2 class="section-title">Примеры работ</h2>
+      <p class="section-lead">Реальные задачи — понятный результат.</p>
+      <div class="work-grid">
+        <article class="work-item">
+          <h3>Сайт для стоматологии</h3>
+          <p>Записей стало больше</p>
+        </article>
+        <article class="work-item">
+          <h3>Магазин мебели</h3>
+          <p>Заказы пошли активнее</p>
+        </article>
+        <article class="work-item">
+          <h3>Сайт IT-компании</h3>
+          <p>Стало больше заявок</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews">
+    <div class="wrap reveal">
+      <h2 class="section-title">Что говорят</h2>
+      <p class="section-lead">Коротко — как обычно пишут после сдачи.</p>
+      <ul class="review-list">
+        <li>
+          <blockquote>«Всё сделали быстро, даже раньше срока. Спасибо!»</blockquote>
+          <cite>Екатерина</cite>
+        </li>
+        <li>
+          <blockquote>«Понравилось, что объяснили каждый шаг. Результат отличный.»</blockquote>
+          <cite>Алексей</cite>
+        </li>
+        <li>
+          <blockquote>«Помогли с хостингом, теперь сайт работает быстро.»</blockquote>
+          <cite>Ольга</cite>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="guarantee">
+    <div class="wrap">
+      <div class="guarantee-inner reveal">
+        <div>
+          <h2>Гарантирую возврат</h2>
+          <p>Если результат вас не устроит — верну деньги. Без обид.</p>
+        </div>
+        <div class="guarantee-mark">100% возврат</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing">
+    <div class="wrap reveal">
+      <h2 class="section-title">Примерные цены</h2>
+      <p class="section-lead">Точная сумма зависит от объёма. Ниже — ориентиры, чтобы понимать порядок.</p>
+      <div class="pricing-grid">
+        <article class="pricing-plan">
+          <h3>Сайт-визитка</h3>
+          <div class="price">9 900 ₽</div>
+          <ul>
+            <li>Одна страница или несколько</li>
+            <li>Адаптивный под телефоны</li>
+            <li>Форма связи</li>
+            <li>Срок — около 5 дней</li>
+          </ul>
+          <button class="pricing-btn" type="button" data-scroll="form">Узнать подробнее</button>
+        </article>
+        <article class="pricing-plan popular">
+          <h3>Сайт для бизнеса</h3>
+          <div class="price">19 900 ₽</div>
+          <ul>
+            <li>До 5 разделов</li>
+            <li>Дизайн под ваши пожелания</li>
+            <li>Карта, формы, галерея</li>
+            <li>Срок — около недели</li>
+          </ul>
+          <button class="pricing-btn" type="button" data-scroll="form">Узнать подробнее</button>
+        </article>
+        <article class="pricing-plan">
+          <h3>Интернет-магазин</h3>
+          <div class="price">от 35 000 ₽</div>
+          <ul>
+            <li>Каталог товаров</li>
+            <li>Корзина и оплата</li>
+            <li>Удобное управление</li>
+            <li>Срок — до 2 недель</li>
+          </ul>
+          <button class="pricing-btn" type="button" data-scroll="form">Узнать подробнее</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap reveal">
+      <h2 class="section-title">Частые вопросы</h2>
+      <p class="section-lead">То, что обычно спрашивают перед стартом.</p>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Сколько времени занимает разработка?</span>
+            <span class="arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-answer">Всё зависит от сложности. Обычно от 5 до 14 дней. Обсуждаем сроки до старта.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Что нужно будет предоставить с моей стороны?</span>
+            <span class="arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-answer">Тексты, фото, логотип (если есть). Всё остальное я делаю сам. Если чего-то нет — помогу подобрать.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Вы будете помогать после запуска?</span>
+            <span class="arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-answer">Да, я на связи. Если что-то сломалось или нужно поправить — обращайтесь, помогу.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section" id="form">
+    <div class="wrap reveal">
+      <h2 class="section-title">Напишите, что нужно</h2>
+      <p class="section-lead" style="margin-inline: auto;">Расскажите о своей задаче — отвечу в течение часа</p>
+      <form action="https://formspree.io/f/ваш_ключ" method="POST">
+        <input type="text" name="name" placeholder="Как к вам обращаться?" required autocomplete="name">
+        <input type="tel" name="phone" placeholder="Номер телефона" required autocomplete="tel">
+        <input type="email" name="email" placeholder="E-mail (если удобно)" autocomplete="email">
+        <textarea name="message" rows="3" placeholder="Опишите, что хотите получить"></textarea>
+        <button type="submit">Отправить</button>
+        <p class="form-note">Ваши данные не передаются третьим лицам.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 WebDev — делаю сайты людям</div>
+  </footer>
+
+  <button class="floating-btn" type="button" data-scroll="form">Написать</button>
+
+  <script>
+    document.querySelectorAll("[data-scroll]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.scroll);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll(".faq-question").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const open = item.classList.contains("active");
+        document.querySelectorAll(".faq-item").forEach((el) => {
+          el.classList.remove("active");
+          el.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+        });
+        if (!open) {
+          item.classList.add("active");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    const revealEls = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    revealEls.forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
